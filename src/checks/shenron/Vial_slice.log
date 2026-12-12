@@ -1,10 +1,20 @@
 Vial-A-Bow OK
-; filament used [mm] = 126977.46
-; filament used [cm3] = 305.42
-; estimated printing time (normal mode) = 1d 16h 59m 8s
-work/gcode/Vial-A-Bow.gcode X 7.33 173.127 Y 17.858 162.153 Zmax 177.16
+; filament used [mm] = 126976.57
+; filament used [cm3] = 305.41
+; estimated printing time (normal mode) = 1d 16h 37m 10s
+work/gcode/Vial-A-Bow.gcode X 7.177 173.178 Y 17.793 162.146 Zmax 177.16
+Vial-B-Center OK
+; filament used [mm] = 59938.20
+; filament used [cm3] = 144.17
+; estimated printing time (normal mode) = 18h 10m 42s
+work/gcode/Vial-B-Center.gcode X 41.198 139.682 Y 17.518 162.485 Zmax 76.2
+Vial-C-Stern OK
+; filament used [mm] = 73472.08
+; filament used [cm3] = 176.72
+; estimated printing time (normal mode) = 23h 52m 45s
+work/gcode/Vial-C-Stern.gcode X 21.81 155.693 Y 19.04 160.93 Zmax 128.2
 Vial-Full OK
-; filament used [mm] = 247739.82
-; filament used [cm3] = 595.88
-; estimated printing time (normal mode) = 3d 7h 43m 50s
-work/gcode/Vial-Full.gcode X 14.17 384.108 Y 127.509 272.497 Zmax 177.16
+; filament used [mm] = 248089.99
+; filament used [cm3] = 596.73
+; estimated printing time (normal mode) = 3d 7h 11m 37s
+work/gcode/Vial-Full.gcode X 14.015 384.069 Y 127.518 272.485 Zmax 177.16

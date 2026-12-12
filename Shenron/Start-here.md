@@ -1,10 +1,10 @@
 # Shenron longship · printing and assembly
 
-The completed ship measures **367.0 × 140.6 × 177.1 mm** at 100% scale. The long muzzle extends farther forward than the original dragon. The antlers have rounded ends and each whisker attaches to the snout and the mane. The tips are delicate. Lift the model by the wave base.
+The completed ship measures **367.1 × 140.8 × 177.1 mm** at 100% scale. The long muzzle extends farther forward than the original dragon. The antlers have rounded ends and each whisker attaches to the snout and the mane. The tips are delicate. Lift the model by the wave base.
 
-![Shenron with orange and violet shields](Shenron.png)
+![Shenron with orange and purple shields](Shenron.png)
 
-**If you already printed the original three-piece kit**, you can reuse the center, stern and six pins for the same deck. Replace just the unglued A-Bow section with its Shenron counterpart. The head itself is integral to the bow.
+**Use a matching set of three sections.** This revision smooths curves across the bow, center and stern. The pin positions are unchanged, but older sections may leave small steps in the surface at the seams. The fit gauge and joiners are identical to the originals.
 
 ## Choose a deck
 
@@ -27,9 +27,9 @@ Print `Print/Fit-check.stl` and one copy of `Print/Joiner-print-six.stl` first. 
 
 | Piece | Approximate size (mm) |
 | --- | --- |
-| A · Shenron bow | 160.7 × 140.0 × 177.1 |
-| B · center | 92.1 × 140.7 × 76.3 |
-| C · curled stern | 130.4 × 137.5 × 128.2 |
+| A · Shenron bow | 160.8 × 140.1 × 177.1 |
+| B · center | 92.0 × 140.8 × 76.2 |
+| C · curled stern | 130.3 × 137.6 × 128.1 |
 
 The supported bow toolpaths occupied about **166 × 145 × 177.2 mm**. Check the usable Z height on your printer. A thick raft could use up the remaining clearance.
 
@@ -44,13 +44,16 @@ The supported bow toolpaths occupied about **166 × 145 × 177.2 mm**. Check the
 
 ## Painting
 
-The Blender scene and renders show the color scheme. STL files carry geometry only. On each side, work from the bow to the stern, alternating **tangerine orange** and **royal violet**, starting and ending with orange. Keep the central metal bosses distinct from the colored faces.
+The Blender scene and renders show the color scheme. STL files carry geometry only. On each side, work from the bow to the stern, alternating **tangerine orange** and **deep purple**, starting and ending with orange. Paint all fourteen metal centers the same blackened brass.
+
+![Shield face, rim and metal center detail](Shields.png)
 
 | Detail | Blender base color | Finish |
 | --- | --- | --- |
-| Four orange shields per side | `#FF7109` | Nearly black rims and dark bronze centers |
-| Three violet shields per side | `#8345BC` | Dark aubergine rims (`#482156`) and rose-gold centers |
-| Head | `#1A803D` | Vary the greens across the mane and scales. Pick out the red eyes, cream jaw, gold throat and brown antlers. |
+| Four orange shields per side | `#FF7109` | Nearly black rims |
+| Three purple shields per side | `#482156` | Deep purple on both flat faces with a dark turquoise rim (`#087E81`) |
+| All fourteen shield centers | `#392936` | Blackened brass with a restrained metallic highlight |
+| Head | `#276E3E` | Use muted greens with a satin finish. Dry-brush a trace of worn ochre along raised scales. Pick out the red eyes, cream jaw, gold throat and brown antlers. |
 
 ![Shield pattern and head in profile](Profile.png)
 
@@ -58,8 +61,10 @@ Use the [close-up](Head.png) and [front view](Front.png) for the facial details.
 
 ## Blender and checks
 
-Open the companion Shenron.blend in Blender 4.5 LTS. View Layers 01–03 show the ribbed, recessed and loaded decks. Layers 04–07 contain the one-piece and split print meshes for each deck. Layer 08 holds a joiner and 09 the gauge. Press Home to frame small pieces. To render a different layer, enable it for rendering and disable layer 01.
+Open the standalone Blender file in Blender 4.5 LTS. If using the GitHub version, open `Shenron.blend` with `Jar-meshes.blend` and `Vial-meshes.blend` beside it. Those libraries hold the fused printing meshes. The painted sculpture lives in the main file.
+
+View Layers 01–03 show the ribbed, recessed and loaded decks. Layers 04–07 contain the one-piece and split print meshes for each deck. Layer 08 holds a joiner and 09 the gauge. Press Home to frame small pieces. To render a different layer, enable it for rendering and disable layer 01.
 
 The painted components overlap. The fused print layers are independent snapshots. Rebuild them if you change the sculpture's shape. To re-export a print mesh, use Selection Only, scale 1.0 and Scene Unit off. One Blender unit represents one millimeter. Check the size in the slicer.
 
-The four new meshes passed solid and self-intersection checks, digital container clearance tests and PrusaSlicer 2.9.4 slicing. The other six files are identical to the previously checked originals. Physical fit, support removal and load capacity remain untested.
+The eight ship meshes passed solid and self-intersection checks, digital container clearance tests and PrusaSlicer 2.9.4 slicing. The gauge and pin are identical to the previously checked originals. Physical fit, support removal and load capacity remain untested.

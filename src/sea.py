@@ -4,7 +4,7 @@ SEA='10   /   Breakers  •  sculpted relief'
 KN='11   /   Interlace'
 def bed():
     # Rounded, scalloped waterline. The entire footprint shares a single flat sole.
-    a=np.linspace(0,2*pi,336,endpoint=False)
+    a=np.linspace(0,2*pi,672 if fine() else 336,endpoint=False)
     x=np.cos(a);y=np.sin(a)
     r=(abs(x)**3.06+abs(y)**3.06)**(-1/3.06)
     var=.71*np.sin(13*a+.74)+.41*np.sin(23*a+1.1)+.26*np.cos(39*a)+.18*np.cos(47*a)
@@ -22,7 +22,7 @@ def bed():
         for angle,xx,yy,rr,t in zip(a,x,y,r,var):
             u=unit(A([xx*abs(xx),yy*abs(yy)*2.46,0]))
             c=A([-4+166.9*xx*rr+t*xx,65.05*yy*rr+t*yy,(3.79+j*2.8)+.65*sin(angle*21+j)+.62*cos(15*angle)])
-            seq.append([c+u*b*(1.19+.32*sin(angle*27))+Z*h*(1.65+.36*cos(17*angle))+u*h*(-.44) for b,h in oval(8)])
+            seq.append([c+u*b*(1.19+.32*sin(angle*27))+Z*h*(1.65+.36*cos(17*angle))+u*h*(-.44) for b,h in oval(28 if fine() else 8)])
         put(OCEAN,'Current %d'%(j+1),['slate','blue'][j],loft(seq,True),True)
     # Backbone swells rise against the clinker work.
     for k in range(3):
@@ -57,6 +57,9 @@ def breaker(lab,origin,sx,sy,sz,sign=1,variation=0):
             return poly(upath(np.c_[v,np.ones((len(v),2))])[:,:3],t)
         both(SEA,lab+'  •  '+title,mat,produce(p),smooth)
     main=[(42,-4,5,8,3.6),(25,-.5,7.7,13.4,6.76),(7,1,8,16.4,7.72),(-7,1.5,11.5,16.87,9.31),(-17,1,20,16.55,9.44),(-20,0,30.3,16.8,9.36),(-16,-.5,40.2,17.74,9.8),(-6,0,46.6,18.2,9.43),(4,1,46.85,16.2,8.04),(11,2,42.5,12.59,6.15),(13.5,2,36.7,10.51,4.47),(11.65,2.9,32.1,7.24,2.68),(8.15,4.2,30.88,4.74,1.86),(5.91,5.2,32.81,2.12,1.15)]
+    if fine():
+        main[-3]=(11.65,2.9,32.1,7.24,2.25)
+        main[-2]=(8.15,4.2,30.88,4.3,1.5)
     wave('Barrel','slate',main,20,5)
     wave('Backwash','slate',[(36,6,5,6,3.7),(18,9.6,8,8,5.14),(3,10.3,13.24,8.7,5.65),(-7,10.1,19.43,8.27,5.15),(-12,9,28.5,8.47,5.21),(-9.84,8.3,36.14,8.45,4.41),(-3.3,6,40.7,6.14,3.71),(4,4,39.71,2.8,1.82)],14)
     wave('Outer fall','blue',[(37,7.21,5.63,3,1.7),(18,13.1,6.8,4.3,3.22),(2,16,8,5.1,4.75),(-10,16.82,12.61,5.4,5.26),(-18.94,16.43,21.61,5.1,5.71),(-21.72,15,31.08,5.1,5.52),(-17.5,14.81,41,6.74,6),(-8.71,15.1,46.9,6.67,6.32),(.25,15,47.85,5.37,5.51),(8.3,14.1,44.03,4.21,3.8),(11,13.68,39.43,1.5,1.46)],14)
@@ -102,7 +105,7 @@ def knot(label,center,u,v,n,rx,ry,width):
         tang=unit((x[j]-x[i-1])*u+(y[j]-y[i-1])*v)
         s=unit(np.cross(tang,n))
         p=center+x[i]*u+y[i]*v+z[i]*n
-        rings.append([p+s*b+n*c for b,c in roundrect(width,2.27,.67)])
+        rings.append([p+s*b+n*c for b,c in roundrect(width,2.27,.8 if fine() else .67)])
     m=union([loft([rings[j%len(rings)] for j in range(i,i+35)]) for i in range(0,192,32)])
     if label=='Quarter knot':both(KN,label,'gold',m)
     else:put(KN,label,'gold',m)

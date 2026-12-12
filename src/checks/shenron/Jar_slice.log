@@ -1,10 +1,20 @@
 Jar-A-Bow OK
-; filament used [mm] = 125618.62
-; filament used [cm3] = 302.15
-; estimated printing time (normal mode) = 1d 16h 43m 47s
-work/gcode/Jar-A-Bow.gcode X 7.33 173.127 Y 17.858 162.153 Zmax 177.16
+; filament used [mm] = 125596.30
+; filament used [cm3] = 302.09
+; estimated printing time (normal mode) = 1d 16h 20m 52s
+work/gcode/Jar-A-Bow.gcode X 7.177 173.178 Y 17.793 162.146 Zmax 177.16
+Jar-B-Center OK
+; filament used [mm] = 58928.36
+; filament used [cm3] = 141.74
+; estimated printing time (normal mode) = 18h 1m 25s
+work/gcode/Jar-B-Center.gcode X 41.199 139.682 Y 17.518 162.485 Zmax 76.2
+Jar-C-Stern OK
+; filament used [mm] = 72063.17
+; filament used [cm3] = 173.33
+; estimated printing time (normal mode) = 23h 37m 2s
+work/gcode/Jar-C-Stern.gcode X 21.831 155.693 Y 19.04 160.93 Zmax 128.2
 Jar-Full OK
-; filament used [mm] = 244522.18
-; filament used [cm3] = 588.14
-; estimated printing time (normal mode) = 3d 7h 12m 17s
-work/gcode/Jar-Full.gcode X 14.17 384.108 Y 127.509 272.497 Zmax 177.16
+; filament used [mm] = 244730.26
+; filament used [cm3] = 588.65
+; estimated printing time (normal mode) = 3d 6h 39m 41s
+work/gcode/Jar-Full.gcode X 14.015 384.069 Y 127.518 272.485 Zmax 177.16

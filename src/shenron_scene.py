@@ -7,12 +7,13 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-from forms import parts, vec
-from shenron import PALETTE, shenron
+from forms import M, X, Y, Z, lathe, parts, union, vec
+from shenron import PALETTE, sculpture
+from ship import DECK
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'Shenron'
-WORK = ROOT / 'work' / 'shenron'
+WORK = ROOT / 'work' / 'fine'
 OUT.mkdir(exist_ok=True)
 WORK.mkdir(exist_ok=True, parents=True)
 draft = '--draft' in sys.argv
@@ -48,6 +49,17 @@ def paint(label,code):
         tint=next(n for n in nodes if n.type=='MIX_RGB' and n.blend_type=='MIX')
         tint.inputs[2].default_value=(*np.minimum(c*1.3+.16,1),1.)
         sh['Roughness'].default_value=.39
+        if label in {'jade','bamboo','scale','pine','mane','whisker','crest'}:
+            # Satin, rubbed green stain. Muted ochre shows at the high edges.
+            sh['Roughness'].default_value=.58
+            sh['Specular IOR Level'].default_value=.31
+            m.roughness=.58
+            tint.inputs[2].default_value=(*color('b4a566'),1.)
+            lo.color=(*(.52*c),1.)
+            hi.color=(*np.minimum(c*1.27+.009,1),1.)
+            bump=next(n for n in nodes if n.type=='BUMP')
+            bump.inputs['Strength'].default_value=.38
+            bump.inputs['Distance'].default_value=.135
     return m
 
 def look(camera,location,target,lens):
@@ -59,61 +71,88 @@ def look(camera,location,target,lens):
 def paint_shields():
     paints={
         'Ruby':paint('Tangerine','ff7109'),
-        'Lilac':paint('Royal violet','8345bc'),
-        'Plum':paint('Aubergine rim','482156'),
+        'Lilac':paint('Aubergine','482156'),
+        'Plum':paint('Deep turquoise rim','087e81'),
+        'Rosegold':bpy.data.materials['Blackbrass'],
     }
     for obj in bpy.data.collections['04   /   Shields'].objects:
         key=obj.active_material.name
         if key in paints:
             obj.active_material=paints[key]
+        if key=='Plum':
+            # The broad inboard face shares the rim's mesh. Keep turquoise
+            # on the rounded perimeter and match both flat faces in purple.
+            me=obj.data
+            me.materials.append(paints['Lilac'])
+            normals=np.empty((len(me.polygons),3),dtype='float32')
+            me.polygons.foreach_get('normal',normals.ravel())
+            back=normals[:,1]*np.sign(obj.location.y)<-.97
+            assert back.any() and not back.all()
+            me.polygons.foreach_set('material_index',back.astype('int32'))
 
-def replace_head():
-    groups={g.name[:2]:g for g in bpy.data.collections if 'Wyrm' in g.name}
-    assert set(groups)=={'05','06','07','08'}
-    old=[o for g in groups.values() for o in g.objects]
+def mesh_data(name,v,t,material,angle):
+    me=bpy.data.meshes.new(name)
+    me.vertices.add(len(v))
+    me.vertices.foreach_set('co',np.asarray(v,dtype='float32').ravel())
+    me.loops.add(t.size)
+    me.loops.foreach_set('vertex_index',t.ravel())
+    me.polygons.add(len(t))
+    me.polygons.foreach_set('loop_start',np.arange(0,t.size,3,dtype='int32'))
+    me.materials.append(material)
+    me.update(calc_edges=True)
+    me.set_sharp_from_angle(angle=np.deg2rad(angle))
+    me.polygons.foreach_set('use_smooth',np.ones(len(t),dtype=bool))
+    return me
+
+def replace_carving():
+    painted=next(g for g in bpy.data.collections if 'PAINTED MODEL' in g.name)
+    groups={g.name[:2]:g for g in painted.children}
+    assert len(groups)==12
+    alt=next(g for g in bpy.data.collections if 'Jar deck and seats' in g.name)
+    old=[o for g in [*groups.values(),alt] for o in g.objects]
     meshes=[o.data for o in old]
     bpy.data.batch_remove(ids=old)
     bpy.data.batch_remove(ids=meshes)
     palette={k:paint(k,v) for k,v in PALETTE.items()}
-    shenron()
-    for p in parts:
-        g=groups[p.group[:2]]
-        g.name=p.group
-        v,t=vec(p.body)
+    def place(group,name,body,color):
+        v,t=vec(body)
         origin=(v.min(axis=0)+v.max(axis=0))*.5
-        me=bpy.data.meshes.new(p.name)
-        me.from_pydata((v-origin).tolist(),[],t.tolist())
-        me.materials.append(palette.get(p.color) or bpy.data.materials[p.color.capitalize()])
-        me.update()
-        if p.smooth:
-            me.set_sharp_from_angle(angle=np.deg2rad(36))
-            me.polygons.foreach_set('use_smooth',np.ones(len(t),dtype=bool))
-        ob=bpy.data.objects.new(p.name,me)
-        g.objects.link(ob)
+        mat=palette.get(color) or bpy.data.materials[color.capitalize()]
+        me=mesh_data(name,v-origin,t,mat,42)
+        ob=bpy.data.objects.new(name,me)
+        group.objects.link(ob)
         ob.location=origin
+
+    sculpture()
+    bores=[lathe([(0,49),(20.7,49),(20.7,53.3),(21.24,53.92),(21.24,75),(0,75)],
+                 (x,0,0),X,Y,Z,120) for x in [-80,-37,6,49,92]]
+    cut=M.cube((218,44,38),True).translate((0,0,64))
+    for p in parts:
+        group=groups[p.group[:2]]
+        if p.group[:2] in ('05','06','07','08'):
+            group.name=p.group
+        if p.group[:2]=='10' and p.body.bounding_box()[5]>49 and p.body.bounding_box()[3]>70:
+            p.body=p.body-bores[-1]
+        if p.name.startswith('Body •'):
+            group=groups['12']
+            place(alt,'Jar / '+p.name,p.body-union(bores),p.color)
+        elif p.group==DECK:
+            place(alt,'Jar / '+p.name,p.body-cut,p.color)
+        place(group,p.name,p.body,p.color)
     assert not any('Wyrm' in g.name for g in bpy.data.collections)
 
 def replace_stls():
     for deck in ('Jar','Vial'):
-        for piece in ('Full','A-Bow'):
+        for piece in ('Full','A-Bow','B-Center','C-Stern'):
             name=deck+'-'+piece
             with np.load(WORK/(name+'.npz')) as a:
                 v,t=a['v'],a['t']
             obj=bpy.data.objects[name]
             old=obj.data
-            m=bpy.data.meshes.new('Shenron-'+name)
-            m.vertices.add(len(v))
-            m.vertices.foreach_set('co',v.ravel())
-            m.loops.add(t.size)
-            m.loops.foreach_set('vertex_index',t.ravel())
-            m.polygons.add(len(t))
-            m.polygons.foreach_set('loop_start',np.arange(0,t.size,3,dtype='int32'))
-            m.materials.append(bpy.data.materials['Clay'])
-            m.update(calc_edges=True)
-            obj.data=m
+            obj.data=mesh_data('Shenron-'+name,v,t,bpy.data.materials['Clay'],37)
             bpy.data.meshes.remove(old)
 
-replace_head()
+replace_carving()
 paint_shields()
 if save or 'Assembly' in sys.argv:
     replace_stls()
@@ -124,6 +163,14 @@ look(cameras['03'],(-393,-209,219),(-144,0,135),70)
 look(cameras['06'],(-455,-6,227),(-144,0,135),79)
 look(cameras['08'],(-406,-689,422),(-22,0,69),69)
 look(cameras['07'],(206,-907,533),(-3,0,68),62)
+detail=cameras['02'].copy()
+detail.data=detail.data.copy()
+detail.name='10    Painted shields'
+cameras['02'].users_collection[0].objects.link(detail)
+cameras['10']=look(detail,(-112,-279,119),(-40,-38,56),75)
+for vl in scene.view_layers:
+    if detail.name in vl.objects:
+        detail.hide_set(True,view_layer=vl)
 scene.camera=hero
 for screen in bpy.data.screens:
     for area in screen.areas:
@@ -136,9 +183,10 @@ if save:
     readme=bpy.data.texts[0]
     info=readme.as_string().replace('DRAKKAR','SHENRON')
     readme.clear()
-    readme.write(info+'Only the A-Bow mesh changes in the split kits. Handle the whiskers carefully.\n'
-                      'Shield faces alternate tangerine and royal violet on both sides.\n')
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'Shenron.blend'),compress=True)
+    readme.write(info+'Use all three pieces from the fine-curve kit. Handle the whiskers carefully.\n'
+                      'Shields alternate tangerine and deep purple with dark turquoise rims.\n'
+                      'All fourteen center bosses use the same blackened brass.\n')
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'Shenron-standalone.blend'),compress=True)
 shots={
     'Shenron':('01',0,2200,1320),
     'Profile':('02',0,2240,1320),
@@ -147,6 +195,7 @@ shots={
     'Jars':('08',2,1960,1160),
     'Assembly':('07',6,1920,1040),
     'Bow':('03',3,1540,1280),
+    'Shields':('10',0,1860,1160),
 }
 scene.cycles.samples=5 if draft else int(os.getenv('SAMPLES',32))
 scene.cycles.adaptive_min_samples=3

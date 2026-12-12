@@ -8,8 +8,8 @@ def neck():
     stations=A([[75,-137,10,8.3],[83,-137.1,11.8,9.2],[93,-134.9,10.8,9.6],[104,-130.6,10.3,9.2],[115,-127.9,10.9,9.4],[125,-127.6,11.1,10.1],[135,-130,12.5,10.3],[144,-136,13,10.7],[151,-139,11,10.3],[155,-140,9,8.2]])
     f=PchipInterpolator(stations[:,0],stations[:,1:])
     rings=[]
-    for z in np.linspace(75,155,41):
-        x,rx,ry=f(z);rings.append([[x+a*rx,b*ry,z] for a,b in oval(24)])
+    for z in np.linspace(75,155,81 if fine() else 41):
+        x,rx,ry=f(z);rings.append([[x+a*rx,b*ry,z] for a,b in oval(72 if fine() else 24)])
     put(NECK,'S-curved neck','amethystD',loft(rings),True)
     # Each scale has a raised ridge, angled facets and a turned tip.
     for row,z in enumerate([91,98.5,106,113.5,121,128.5,136,143,150]):
@@ -24,8 +24,8 @@ def neck():
                 x,rx,ry=f(zo)
                 anchor=A([x+rx*cos(a),ry*sin(a),zo])+tan*(.64-high*.15)*sin(a)
                 pr=[(-.75,0),(.75,0),(1,.34),(.95,.68),(.51,.87),(0,1),(-.51,.87),(-.95,.68),(-1,.34)]
-                bands.append([anchor+tan*b*hw*l+out*(ext+thick*c)+Z*(abs(b)*tilt) for b,c in pr])
-            s=loft(bands)
+                bands.append([anchor+tan*b*hw*l+out*(ext+thick*c)+Z*(abs(b)*tilt) for b,c in eased(pr,.38,4)])
+            s=loft(interp(bands,4,'pchip') if fine() else bands)
             col=['amethyst','iris','heather','iris','amethyst'][(row*3+i*4)%5]
             title='Course %02d  •  scale %d'%(row+1,i+1)
             if i==0 and row%2==0:put(NECK,title,col,s)
@@ -36,8 +36,8 @@ def neck():
         p=A([x,0,z])
         rr=[]
         for t,w,d,off in [(-1,.79,.73,0),(-.84,.98,1,-.33),(.65,1,1,0),(1,.86,.67,.55)]:
-            rr.append([p+up*t*h+ax*(off+b*3.66*d)+Y*c*y*w for b,c in oval(10,.71)])
-        put(NECK,'Gorget %02d'%(i+1),'pearl',loft(rr))
+            rr.append([p+up*t*h+ax*(off+b*3.66*d)+Y*c*y*w for b,c in oval(40 if fine() else 10,.71)])
+        put(NECK,'Gorget %02d'%(i+1),'pearl',loft(interp(rr,6,'pchip') if fine() else rr))
 def face():
     skull=section_x([(-162,4.8,141,148),(-158,7.3,140.9,151),(-152,10.2,140.1,156.7),(-146,11.61,137.7,160.65),(-139,12.3,134,161),(-131,11.7,132,158.7),(-123,9.5,134,153.7),(-119,6.1,138,149)],20,3,.81)
     put(HEAD,'Faceted skull','amethyst',skull,True)

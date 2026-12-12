@@ -20,18 +20,21 @@ def save_body(path,m):
 def blank():
     if CACHE.exists() and '--fresh' not in sys.argv:return read_body(CACHE)
     hull();gear();dragon();sea()
+    return fuse_carving(CACHE,.15,.061)
+
+def fuse_carving(cache,voxel_size,max_error):
     raw=union([p.body for p in parts if p.group!=DECK]).as_original().simplify(.007)
     print('union',raw.genus(),raw.num_tri(),raw.volume())
     v,t=vec(raw)
     mesh=mn.meshFromFacesVerts(t,v)
     opts=mm.RebuildMeshSettings()
-    opts.voxelSize=.15;opts.offsetMode=mm.OffsetMode.Smooth
+    opts.voxelSize=voxel_size;opts.offsetMode=mm.OffsetMode.Smooth
     opts.signMode=type(opts.signMode).ProjectionNormal
     start=time.monotonic()
     mesh=mm.rebuildMesh(mesh,opts)
     print('rebuild',time.monotonic()-start)
     d=mm.DecimateSettings()
-    d.maxError=.061;d.packMesh=True;d.subdivideParts=12
+    d.maxError=max_error;d.packMesh=True;d.subdivideParts=12
     mm.decimateMesh(mesh,d)
     mesh.pack()
     print('faces',mesh.topology.numValidFaces(),'self',len(mm.findSelfCollidingTriangles(mesh)))
@@ -46,7 +49,7 @@ def blank():
     # The deck and the ribs are precision surfaces. Leave them out of smoothing.
 
     assert m.status()==md.Error.NoError
-    save_body(CACHE,m)
+    save_body(cache,m)
     return m
 def spacing(m,wide):
     if not parts:hull()
@@ -91,7 +94,14 @@ def write(body,name,shift=.129):
     e=np.vstack([t[:,[0,1]],t[:,[1,2]]])
     _,labels=connected_components(coo_matrix((np.ones(len(e)),(e[:,0],e[:,1])),shape=(len(v),len(v))),directed=False)
     mask=labels==np.argmax(np.bincount(labels))
-    assert (~mask).sum()<100
+    # A finer voxel grid can leave more individual pockets. Only discard
+    # isolated sub-voxel shells, never an entire feature or a large cavity.
+    if not mask.all():
+        islands=np.unique(labels[~mask])
+        for label in islands:
+            points=v[labels==label]
+            assert len(points)<=24 and np.ptp(points,axis=0).max()<.2,(name,label,points[:3])
+        print(name,'isolated pockets removed',len(islands))
     v=v[mask];t=(np.cumsum(mask)-1)[t[mask[t[:,0]]]]
     v[:,2]-=shift;v[abs(v[:,2])<.002,2]=0
     np.savez(TMP/(name.split('/')[-1]+'.npz'),v=v.astype('float32'),t=t.astype('int32'))

@@ -5,6 +5,21 @@ from math import sin,cos,pi,radians,sqrt,atan2
 from pathlib import Path
 from collections import defaultdict
 from dataclasses import dataclass
+from contextlib import contextmanager
+from contextvars import ContextVar
+
+# Only the second edition opts into fine curves. Keep fit surfaces and the
+# six-sided registration keys independent of the artwork's sampling density.
+_fine=ContextVar('fine_curves',default=False)
+fine=_fine.get
+@contextmanager
+def fine_curves():
+    token=_fine.set(True)
+    try:
+        yield
+    finally:
+        _fine.reset(token)
+
 M=md.Manifold
 A=lambda p:np.array(p,dtype=float)
 Z=A([0,0,1]);Y=A([0,1,0]);X=A([1,0,0])
@@ -41,7 +56,28 @@ def loft(rings,loop=False):
     return poly(v.reshape(-1,3),t)
 def roundrect(w,h,r):
     r=min(w*.92,h*.92,r)
+    if fine():
+        arcs=[]
+        for i,(x,y) in enumerate([(1,1),(-1,1),(-1,-1),(1,-1)]):
+            a=np.linspace(i*pi/2,(i+1)*pi/2,7)
+            arcs.append(np.c_[x*(w-r)+r*np.cos(a),y*(h-r)+r*np.sin(a)])
+        return np.vstack(arcs)
     return A([(w-r,h),(-w+r,h),(-w,h-r),(-w,-h+r),(-w+r,-h),(w-r,-h),(w,-h+r),(w,h-r)])
+
+def eased(points,amount=.35,steps=4,closed=True):
+    """Round successive corners with tangent quadratic arcs, retaining straight runs."""
+    a=A(points)
+    if not fine():return a
+    run=range(len(a)) if closed else range(1,len(a)-1)
+    rings=[] if closed else [a[0]]
+    for i in run:
+        p=a[i]
+        before=p+amount*(a[i-1]-p)
+        after=p+amount*(a[(i+1)%len(a)]-p)
+        for t in np.linspace(0,1,steps+1):
+            rings.append((1-t)**2*before+2*t*(1-t)*p+t*t*after)
+    if not closed:rings.append(a[-1])
+    return A(rings)
 def oval(n,exp=1,phase=0):
     a=np.arange(n)*2*pi/n+phase
     v=np.stack([np.cos(a),np.sin(a)],axis=-1)
@@ -49,6 +85,7 @@ def oval(n,exp=1,phase=0):
 def basis(m,center,u=X,v=Y,w=Z):
     return m.transform(np.stack([u,v,w,center],axis=1))
 def ell(c,r,n=20,axes=None):
+    if fine():n=max(32,n*2)
     m=M.sphere(1,n).scale(r)
     return m.translate(c) if axes is None else basis(m,c,*axes)
 def interp(knots,N=4,method='cat'):
@@ -61,6 +98,9 @@ def interp(knots,N=4,method='cat'):
     return f(np.linspace(0,len(a)-1,(len(a)-1)*N+1))
 def tube(knots,guide=Y,n=12,sub=3,exp=1,profile=None,phase=0,method='cat'):
     """Stations x,y,z, half-width parallel to guide, half-height perpendicular."""
+    if fine():
+        n=max(28,n*3)
+        if sub>1:sub*=2
     q=interp(knots,sub,method)
     p=q[:,:3]; u=unit(np.gradient(p,axis=0))
     w=unit(np.cross(u,guide));v=unit(np.cross(w,u))
@@ -78,6 +118,9 @@ def slab(pts,h,c,u=X,v=Y,w=Z,b=.0):
     return basis(M.extrude(s,h),c,u,v,w)
 def section_x(knots,n=16,sub=3,exp=.8):
     # x, half width, bottom, top, y offset (optional)
+    if fine():
+        n*=3
+        sub*=2
     ab=oval(n,exp)
     return loft([[[x,(q[0] if q else 0)+a*w,(lo+hi)/2+b*(hi-lo)/2] for a,b in ab] for x,w,lo,hi,*q in interp(knots,sub,'pchip')])
 @dataclass

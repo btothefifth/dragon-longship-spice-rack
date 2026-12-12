@@ -1,21 +1,31 @@
-Mane anchor, cubic mm 220.53
-Mane anchor, cubic mm 220.53
-Replacement 261110 (-194.65115356445312, -52.62830352783203, 90.31700000000001, -81.81610870361328, 52.640010833740234, 177.13683862304688)
-Identical Fit-check.stl
-Splice Jar/Jar-Full.stl [(1772106.58052, 849076)]
-Jar/Jar-Full {'extents_mm': [366.9692, 140.6217, 177.1368], 'triangles': 847978, 'volume_mm3': 1772106.5814, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
-Jar 5 vertical container paths, interference 0.0
-Splice Jar/Small-bed/Jar-A-Bow.stl [(752705.8612, 487096)]
-Jar/Small-bed/Jar-A-Bow {'extents_mm': [160.6516, 139.9594, 177.1368], 'triangles': 486052, 'volume_mm3': 752705.8741, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
-Jar 5 vertical container paths, interference 0.0
-Identical Jar/Small-bed/Jar-B-Center.stl
-Identical Jar/Small-bed/Jar-C-Stern.stl
-Identical Joiner-print-six.stl
-Splice Vial/Small-bed/Vial-A-Bow.stl [(767494.76173, 485884)]
-Vial/Small-bed/Vial-A-Bow {'extents_mm': [160.6516, 139.9594, 177.1368], 'triangles': 484840, 'volume_mm3': 767494.7736, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
-Vial 14 vertical container paths, interference 0.0
-Identical Vial/Small-bed/Vial-B-Center.stl
-Identical Vial/Small-bed/Vial-C-Stern.stl
-Splice Vial/Vial-Full.stl [(1820724.23528, 844758)]
-Vial/Vial-Full {'extents_mm': [366.9692, 140.6217, 177.1368], 'triangles': 843664, 'volume_mm3': 1820724.2362, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
-Vial 14 vertical container paths, interference 0.0
+Painted sculpture 651 parts 2539658 triangles
+Mane anchor, cubic mm 231.74
+Mane anchor, cubic mm 231.74
+Vial/Vial-Full isolated pockets removed 14
+Vial/Vial-Full {'extents_mm': [367.0754, 140.7618, 177.1306], 'triangles': 1326064, 'volume_mm3': 1829356.7841, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Container interference 0.0
+Keys interference 0.0
+joint sum delta 0.0
+Vial/Small-bed/Vial-A-Bow isolated pockets removed 8
+Vial/Small-bed/Vial-A-Bow {'extents_mm': [160.7527, 140.0976, 177.1306], 'triangles': 705564, 'volume_mm3': 772159.7963, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Vial/Small-bed/Vial-B-Center {'extents_mm': [92.0012, 140.7618, 76.2277], 'triangles': 213468, 'volume_mm3': 499936.962, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Vial/Small-bed/Vial-C-Stern isolated pockets removed 6
+Vial/Small-bed/Vial-C-Stern {'extents_mm': [130.3239, 137.6319, 128.1457], 'triangles': 414290, 'volume_mm3': 550883.5378, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Vial-A-Bow 14 vertical paths, interference 0.0
+Vial-B-Center 14 vertical paths, interference 0.0
+Vial-C-Stern 14 vertical paths, interference 0.0
+Vial-Full 14 vertical paths, interference 0.0
+Jar/Jar-Full isolated pockets removed 14
+Jar/Jar-Full {'extents_mm': [367.0754, 140.7618, 177.1306], 'triangles': 1322650, 'volume_mm3': 1780668.8884, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Container interference 0.0
+Keys interference 0.0
+joint sum delta 2.3283064365386963e-10
+Jar/Small-bed/Jar-A-Bow isolated pockets removed 8
+Jar/Small-bed/Jar-A-Bow {'extents_mm': [160.7527, 140.0976, 177.1306], 'triangles': 703732, 'volume_mm3': 757344.3443, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Jar/Small-bed/Jar-B-Center {'extents_mm': [92.0012, 140.7618, 76.2277], 'triangles': 213692, 'volume_mm3': 483259.6616, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Jar/Small-bed/Jar-C-Stern isolated pockets removed 6
+Jar/Small-bed/Jar-C-Stern {'extents_mm': [130.3239, 137.6319, 128.1457], 'triangles': 412570, 'volume_mm3': 533688.4066, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Jar-Full 5 vertical paths, interference 0.0
+Jar-A-Bow 5 vertical paths, interference 0.0
+Jar-B-Center 5 vertical paths, interference 0.0
+Jar-C-Stern 5 vertical paths, interference 0.0

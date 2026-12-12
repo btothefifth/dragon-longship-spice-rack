@@ -1,7 +1,10 @@
-Matching geometry and transforms outside the figurehead: 372
+Shenron-standalone.blend
+Libraries []
+Matching blackened brass bosses: 14
 Tangerine ff7109 8
-Royal violet 8345bc 6
-Aubergine rim 482156 6
+Aubergine 482156 6
+Deep turquoise rim 087e81 6
+Shared part names and material assignments checked: 372
 01   Painted • ribbed deck 651
 02   Painted • round wells 651
 03   Painted • loaded jars 1016
@@ -12,12 +15,39 @@ Aubergine rim 482156 6
 08   Print • joiner 1
 09   Print • fit check 1
 Fit-check 1756 triangles matched reused
-Jar-Full 847978 triangles matched new
-Jar-A-Bow 486052 triangles matched new
-Jar-B-Center 125084 triangles matched reused
-Jar-C-Stern 242432 triangles matched reused
+Jar-Full 1322650 triangles matched new
+Jar-A-Bow 703732 triangles matched new
+Jar-B-Center 213692 triangles matched new
+Jar-C-Stern 412570 triangles matched new
 Joiner-print-six 44 triangles matched reused
-Vial-A-Bow 484840 triangles matched new
-Vial-B-Center 123232 triangles matched reused
-Vial-C-Stern 241076 triangles matched reused
-Vial-Full 843664 triangles matched new
+Vial-A-Bow 705564 triangles matched new
+Vial-B-Center 213468 triangles matched new
+Vial-C-Stern 414290 triangles matched new
+Vial-Full 1326064 triangles matched new
+Shenron.blend
+Libraries ['//Jar-meshes.blend', '//Vial-meshes.blend']
+Matching blackened brass bosses: 14
+Tangerine ff7109 8
+Aubergine 482156 6
+Deep turquoise rim 087e81 6
+Shared part names and material assignments checked: 372
+01   Painted • ribbed deck 651
+02   Painted • round wells 651
+03   Painted • loaded jars 1016
+04   Print • vial 1
+05   Print • vial kit 3
+06   Print • jar 1
+07   Print • jar kit 3
+08   Print • joiner 1
+09   Print • fit check 1
+Fit-check 1756 triangles matched reused
+Jar-Full 1322650 triangles matched new
+Jar-A-Bow 703732 triangles matched new
+Jar-B-Center 213692 triangles matched new
+Jar-C-Stern 412570 triangles matched new
+Joiner-print-six 44 triangles matched reused
+Vial-A-Bow 705564 triangles matched new
+Vial-B-Center 213468 triangles matched new
+Vial-C-Stern 414290 triangles matched new
+Vial-Full 1326064 triangles matched new
+Matching painted sculpture 7112673c3d04906630510fcdc83e7f23727b3bd290c3fd44b15a0caadcf123c8

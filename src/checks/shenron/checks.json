@@ -1,31 +1,12 @@
 {
-  "Jar/Jar-Full": {
+  "Vial/Vial-Full": {
     "extents_mm": [
-      366.9692,
-      140.6217,
-      177.1368
+      367.0754,
+      140.7618,
+      177.1306
     ],
-    "triangles": 847978,
-    "volume_mm3": 1772106.5814,
-    "closed": true,
-    "outward": true,
-    "components": 1,
-    "area_zero": 0,
-    "intersections": [
-      0,
-      0,
-      0
-    ],
-    "min_z": 0.0
-  },
-  "Jar/Small-bed/Jar-A-Bow": {
-    "extents_mm": [
-      160.6516,
-      139.9594,
-      177.1368
-    ],
-    "triangles": 486052,
-    "volume_mm3": 752705.8741,
+    "triangles": 1326064,
+    "volume_mm3": 1829356.7841,
     "closed": true,
     "outward": true,
     "components": 1,
@@ -39,12 +20,12 @@
   },
   "Vial/Small-bed/Vial-A-Bow": {
     "extents_mm": [
-      160.6516,
-      139.9594,
-      177.1368
+      160.7527,
+      140.0976,
+      177.1306
     ],
-    "triangles": 484840,
-    "volume_mm3": 767494.7736,
+    "triangles": 705564,
+    "volume_mm3": 772159.7963,
     "closed": true,
     "outward": true,
     "components": 1,
@@ -56,14 +37,109 @@
     ],
     "min_z": 0.0
   },
-  "Vial/Vial-Full": {
+  "Vial/Small-bed/Vial-B-Center": {
     "extents_mm": [
-      366.9692,
-      140.6217,
-      177.1368
+      92.0012,
+      140.7618,
+      76.2277
     ],
-    "triangles": 843664,
-    "volume_mm3": 1820724.2362,
+    "triangles": 213468,
+    "volume_mm3": 499936.962,
+    "closed": true,
+    "outward": true,
+    "components": 1,
+    "area_zero": 0,
+    "intersections": [
+      0,
+      0,
+      0
+    ],
+    "min_z": 0.0
+  },
+  "Vial/Small-bed/Vial-C-Stern": {
+    "extents_mm": [
+      130.3239,
+      137.6319,
+      128.1457
+    ],
+    "triangles": 414290,
+    "volume_mm3": 550883.5378,
+    "closed": true,
+    "outward": true,
+    "components": 1,
+    "area_zero": 0,
+    "intersections": [
+      0,
+      0,
+      0
+    ],
+    "min_z": 0.0
+  },
+  "Jar/Jar-Full": {
+    "extents_mm": [
+      367.0754,
+      140.7618,
+      177.1306
+    ],
+    "triangles": 1322650,
+    "volume_mm3": 1780668.8884,
+    "closed": true,
+    "outward": true,
+    "components": 1,
+    "area_zero": 0,
+    "intersections": [
+      0,
+      0,
+      0
+    ],
+    "min_z": 0.0
+  },
+  "Jar/Small-bed/Jar-A-Bow": {
+    "extents_mm": [
+      160.7527,
+      140.0976,
+      177.1306
+    ],
+    "triangles": 703732,
+    "volume_mm3": 757344.3443,
+    "closed": true,
+    "outward": true,
+    "components": 1,
+    "area_zero": 0,
+    "intersections": [
+      0,
+      0,
+      0
+    ],
+    "min_z": 0.0
+  },
+  "Jar/Small-bed/Jar-B-Center": {
+    "extents_mm": [
+      92.0012,
+      140.7618,
+      76.2277
+    ],
+    "triangles": 213692,
+    "volume_mm3": 483259.6616,
+    "closed": true,
+    "outward": true,
+    "components": 1,
+    "area_zero": 0,
+    "intersections": [
+      0,
+      0,
+      0
+    ],
+    "min_z": 0.0
+  },
+  "Jar/Small-bed/Jar-C-Stern": {
+    "extents_mm": [
+      130.3239,
+      137.6319,
+      128.1457
+    ],
+    "triangles": 412570,
+    "volume_mm3": 533688.4066,
     "closed": true,
     "outward": true,
     "components": 1,

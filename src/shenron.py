@@ -1,15 +1,17 @@
 """Shenron figurehead, in the original longship's millimeter coordinate system."""
-from forms import (A, X, Y, Z, both, cos, ell, loft, np, oval, parts,
+from forms import (A, X, Y, Z, both, cos, ell, fine_curves, interp, loft, np, oval, parts,
                    put, section_x, sin, tube, union, unit)
 from dragon import neck
+from ship import hull, gear
+from sea import sea
 
 NECK = '05   /   Shenron  •  emerald scales'
 FACE = '06   /   Shenron  •  mask'
 JAWS = '07   /   Shenron  •  mouth'
 MANE = '08   /   Shenron  •  mane and antlers'
 PALETTE = {
-    'jade':'1a803d', 'bamboo':'3a9d43', 'scale':'278b42', 'pine':'135c36',
-    'mane':'146b39', 'whisker':'0b5837', 'lozenge':'efbf4a', 'dewlap':'ffe08a',
+    'jade':'276e3e', 'bamboo':'4a8846', 'scale':'327943', 'pine':'1b5033',
+    'mane':'1c5f37', 'whisker':'154d34', 'lozenge':'efbf4a', 'dewlap':'ffe08a',
     'socket':'142419', 'nostril':'0d3023', 'carmine':'7b1022', 'tongue':'c42639',
     'crimson':'d92b20', 'antler':'875136', 'heartwood':'c69362', 'rut':'653821',
     'rubyeye':'ff0614', 'crest':'124731'
@@ -71,7 +73,7 @@ def mask():
     u=unit(np.cross(normal,Z));v=unit(np.cross(normal,u))
     c=A([-190.35,5.8,138.39])
     flare=ell(c,[3.74,3.94,2.61],32,(u,v,normal))
-    cut=ell(c+normal*1.44,[2.25,2.98,3.43],32,(u,v,normal))
+    cut=ell(c+normal*1.46,[2.25,2.97,3.43],32,(u,v,normal))
     bridge=union([bridge,flare,flare.mirror(Y)])-cut-cut.mirror(Y)
     put(FACE,'Long muzzle • pierced nose','scale',bridge,True)
     both(FACE,'Nostril floor','nostril',ell(c-normal*1.46,[2,2.3,1.12],24,(u,v,normal)),True)
@@ -80,7 +82,7 @@ def mask():
         (-185,10.05,131.31,1.66,2.25),(-176,8.51,132.38,1.95,1.83),
         (-167,9.36,133.88,1.94,1.92),(-159,11.67,134.06,2.28,2.11),
         (-151.16,14.2,133.87,2.36,2.6),(-142.47,15.42,136.25,1.53,1.95)],
-        n=16,sub=4),True)
+        guide=Z,n=16,sub=4),True)
     # Raised rows of small backward-facing scales along the nose and brow.
     for i,(x,z,w) in enumerate([(-185,140.16,3.8),(-180.35,139.82,4.21),(-175.55,140.67,4.32),
                                (-170.44,142.12,4.24),(-165.45,143.66,4.22),(-161.16,145.73,3.7),
@@ -110,8 +112,8 @@ def mask():
             rings=[]
             for dx,r,h,t in [(-2.72,.85,.68,-.95),(-1.12,1.97,.97,-.52),
                               (.66,1.84,1.12,-.31),(2.39,.61,.57,.08)]:
-                rings.append([c+fwd*dx+cross*b*r+n*(t+h*q) for b,q in oval(10)])
-            both(FACE,'Muzzle scale %d.%d'%(i,j),'scale' if (i+j)%3 else 'jade',loft(rings),True)
+                rings.append([c+fwd*dx+cross*b*r+n*(t+h*q) for b,q in oval(32)])
+            both(FACE,'Muzzle scale %d.%d'%(i,j),'scale' if (i+j)%3 else 'jade',loft(interp(rings,4,'pchip')),True)
     # The eyes are unbroken red lenses. Their high outer corners make the V in front view.
     out=unit(A([-.574,.815,.135]));a=unit(np.cross(out,Z));b=unit(np.cross(a,out))
     sl=.41;horizontal=a*cos(sl)+b*sin(sl);vertical=b*cos(sl)-a*sin(sl)
@@ -262,3 +264,15 @@ def shenron():
     antlers()
     crest()
     whiskers()
+
+def sculpture():
+    parts.clear()
+    with fine_curves():
+        hull()
+        gear()
+        shenron()
+        sea()
+    for p in parts:
+        if 'knot' in p.name or 'pierced nose' in p.name:
+            p.body=p.body.as_original().simplify(.004)
+        p.smooth=True
