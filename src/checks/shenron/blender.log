@@ -1,0 +1,23 @@
+Matching geometry and transforms outside the figurehead: 372
+Tangerine ff7109 8
+Royal violet 8345bc 6
+Aubergine rim 482156 6
+01   Painted • ribbed deck 651
+02   Painted • round wells 651
+03   Painted • loaded jars 1016
+04   Print • vial 1
+05   Print • vial kit 3
+06   Print • jar 1
+07   Print • jar kit 3
+08   Print • joiner 1
+09   Print • fit check 1
+Fit-check 1756 triangles matched reused
+Jar-Full 847978 triangles matched new
+Jar-A-Bow 486052 triangles matched new
+Jar-B-Center 125084 triangles matched reused
+Jar-C-Stern 242432 triangles matched reused
+Joiner-print-six 44 triangles matched reused
+Vial-A-Bow 484840 triangles matched new
+Vial-B-Center 123232 triangles matched reused
+Vial-C-Stern 241076 triangles matched reused
+Vial-Full 843664 triangles matched new

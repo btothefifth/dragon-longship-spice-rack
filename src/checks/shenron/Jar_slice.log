@@ -1,0 +1,10 @@
+Jar-A-Bow OK
+; filament used [mm] = 125618.62
+; filament used [cm3] = 302.15
+; estimated printing time (normal mode) = 1d 16h 43m 47s
+work/gcode/Jar-A-Bow.gcode X 7.33 173.127 Y 17.858 162.153 Zmax 177.16
+Jar-Full OK
+; filament used [mm] = 244522.18
+; filament used [cm3] = 588.14
+; estimated printing time (normal mode) = 3d 7h 12m 17s
+work/gcode/Jar-Full.gcode X 14.17 384.108 Y 127.509 272.497 Zmax 177.16

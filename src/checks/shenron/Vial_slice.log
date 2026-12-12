@@ -1,0 +1,10 @@
+Vial-A-Bow OK
+; filament used [mm] = 126977.46
+; filament used [cm3] = 305.42
+; estimated printing time (normal mode) = 1d 16h 59m 8s
+work/gcode/Vial-A-Bow.gcode X 7.33 173.127 Y 17.858 162.153 Zmax 177.16
+Vial-Full OK
+; filament used [mm] = 247739.82
+; filament used [cm3] = 595.88
+; estimated printing time (normal mode) = 3d 7h 43m 50s
+work/gcode/Vial-Full.gcode X 14.17 384.108 Y 127.509 272.497 Zmax 177.16
