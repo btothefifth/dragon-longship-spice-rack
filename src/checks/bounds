@@ -1,0 +1,10 @@
+work/gcode/Fit-check.gcode X 47.576 132.451 Y 66.925 113.075 Zmax 13.32 Layers 83
+work/gcode/Jar-A-Bow.gcode X 14.673 165.323 Y 17.858 162.153 Zmax 175.4 Layers 2164
+work/gcode/Jar-B-Center.gcode X 41.148 138.8 Y 17.506 162.489 Zmax 76.2 Layers 888
+work/gcode/Jar-C-Stern.gcode X 21.815 155.783 Y 19.092 160.925 Zmax 128.2 Layers 1494
+work/gcode/Jar-Full.gcode X 21.514 376.304 Y 127.509 272.497 Zmax 175.4 Layers 2223
+work/gcode/Joiner-print-six.gcode X 79.715 100.285 Y 85.194 94.806 Zmax 7.24 Layers 45
+work/gcode/Vial-A-Bow.gcode X 14.673 165.323 Y 17.858 162.153 Zmax 175.4 Layers 2164
+work/gcode/Vial-B-Center.gcode X 41.148 138.8 Y 17.506 162.489 Zmax 76.2 Layers 888
+work/gcode/Vial-C-Stern.gcode X 21.815 155.783 Y 19.092 160.925 Zmax 128.2 Layers 1494
+work/gcode/Vial-Full.gcode X 21.514 376.304 Y 127.509 272.497 Zmax 175.4 Layers 2223

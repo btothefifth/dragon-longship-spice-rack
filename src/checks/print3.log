@@ -1,0 +1,15 @@
+Joiner-print-six {'extents_mm': [16.5, 8.28, 7.1707], 'triangles': 44, 'volume_mm3': 723.2234, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Vial/Vial-Full {'extents_mm': [351.3606, 140.6217, 175.523], 'triangles': 675794, 'volume_mm3': 1786169.6903, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Container interference 0.0
+Keys interference 0.0
+joint sum delta 0.0
+Vial/Small-bed/Vial-A-Bow {'extents_mm': [145.043, 139.9594, 175.523], 'triangles': 316920, 'volume_mm3': 732940.2167, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Vial/Small-bed/Vial-B-Center {'extents_mm': [92.001, 140.6217, 76.2285], 'triangles': 123232, 'volume_mm3': 498527.5863, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Vial/Small-bed/Vial-C-Stern {'extents_mm': [130.3186, 137.489, 128.1371], 'triangles': 241076, 'volume_mm3': 548325.4025, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Jar/Jar-Full {'extents_mm': [351.3606, 140.6217, 175.523], 'triangles': 680112, 'volume_mm3': 1737552.0355, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Container interference 0.0
+Keys interference 0.0
+joint sum delta 0.0
+Jar/Small-bed/Jar-A-Bow {'extents_mm': [145.043, 139.9594, 175.523], 'triangles': 318132, 'volume_mm3': 718151.3162, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Jar/Small-bed/Jar-B-Center {'extents_mm': [92.001, 140.6217, 76.2285], 'triangles': 125084, 'volume_mm3': 481867.5737, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}
+Jar/Small-bed/Jar-C-Stern {'extents_mm': [130.3186, 137.489, 128.1371], 'triangles': 242432, 'volume_mm3': 531156.6372, 'closed': True, 'outward': True, 'components': 1, 'area_zero': 0, 'intersections': (0, 0, 0), 'min_z': 0.0}

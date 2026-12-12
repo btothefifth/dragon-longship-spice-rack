@@ -1,0 +1,23 @@
+Read blend: "Longship/Longship.blend"
+Drakkar   •   Spice longship 9 0.0010000000474974513 01   Painted • ribbed deck
+01   Painted • ribbed deck 527 ['Swept strake 01 • R', 'Swept strake 01 • L', 'Swept strake 02 • R']
+02   Painted • round wells 527 ['Swept strake 01 • R', 'Swept strake 01 • L', 'Swept strake 02 • R']
+03   Painted • loaded jars 892 ['Swept strake 01 • R', 'Swept strake 01 • L', 'Swept strake 02 • R']
+04   Print • vial 1 ['Vial-Full']
+05   Print • vial kit 3 ['Vial-A-Bow', 'Vial-B-Center', 'Vial-C-Stern']
+06   Print • jar 1 ['Jar-Full']
+07   Print • jar kit 3 ['Jar-A-Bow', 'Jar-B-Center', 'Jar-C-Stern']
+08   Print • joiner 1 ['Joiner-print-six']
+09   Print • fit check 1 ['Fit-check']
+Fit-check 1756 matched Blender vertex-by-vertex
+Joiner-print-six 44 matched Blender vertex-by-vertex
+Jar-Full 680112 matched Blender vertex-by-vertex
+gauge overlap 0.0
+Jar-C-Stern 242432 matched Blender vertex-by-vertex
+Jar-A-Bow 318132 matched Blender vertex-by-vertex
+Jar-B-Center 125084 matched Blender vertex-by-vertex
+Vial-Full 675794 matched Blender vertex-by-vertex
+gauge overlap 0.0
+Vial-C-Stern 241076 matched Blender vertex-by-vertex
+Vial-A-Bow 316920 matched Blender vertex-by-vertex
+Vial-B-Center 123232 matched Blender vertex-by-vertex
